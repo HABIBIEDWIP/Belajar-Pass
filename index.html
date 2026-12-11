@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="sakura">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BelajarPas (学びパス) — Kuis Gaya Belajar SMA & Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="sakura"] {
+      --bg: #fff6f9;
+      --bg-glow-1: rgba(244, 114, 182, 0.18);
+      --bg-glow-2: rgba(251, 207, 232, 0.35);
+      --pattern-color: rgba(219, 39, 119, 0.08);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --text: #2a131e;
+      --muted: #6e4758;
+      --primary: #db2777;
+      --primary-hover: #be185d;
+      --primary-gradient: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+      --accent-soft: #fdf2f8;
+      --accent-border: #fbcfe8;
+      --border: #f5d0e2;
+      --timer-bg: #fff1f2;
+      --timer-text: #be123c;
+      --shadow: 0 20px 45px -15px rgba(219, 39, 119, 0.16);
+    }
+
+    [data-theme="matcha"] {
+      --bg: #f3f8f4;
+      --bg-glow-1: rgba(74, 222, 128, 0.15);
+      --bg-glow-2: rgba(187, 247, 208, 0.32);
+      --pattern-color: rgba(47, 111, 78, 0.08);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --text: #14281d;
+      --muted: #456252;
+      --primary: #2f6f4e;
+      --primary-hover: #215138;
+      --primary-gradient: linear-gradient(135deg, #3b8760 0%, #215138 100%);
+      --accent-soft: #eef7f1;
+      --accent-border: #bbf7d0;
+      --border: #cde5d5;
+      --timer-bg: #ecfdf5;
+      --timer-text: #047857;
+      --shadow: 0 20px 45px -15px rgba(47, 111, 78, 0.16);
+    }
+
+    [data-theme="aiiro"] {
+      --bg: #f2f6fc;
+      --bg-glow-1: rgba(96, 165, 250, 0.18);
+      --bg-glow-2: rgba(191, 219, 254, 0.35);
+      --pattern-color: rgba(30, 64, 175, 0.08);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --text: #111e36;
+      --muted: #465a7a;
+      --primary: #1d4ed8;
+      --primary-hover: #1e3a8a;
+      --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --border: #cbdcf7;
+      --timer-bg: #eff6ff;
+      --timer-text: #1d4ed8;
+      --shadow: 0 20px 45px -15px rgba(29, 78, 216, 0.16);
+    }
+
+    [data-theme="momiji"] {
+      --bg: #fff7f1;
+      --bg-glow-1: rgba(251, 146, 60, 0.18);
+      --bg-glow-2: rgba(254, 215, 170, 0.35);
+      --pattern-color: rgba(194, 65, 12, 0.08);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --text: #2c160d;
+      --muted: #6c4534;
+      --primary: #c2410c;
+      --primary-hover: #9a3412;
+      --primary-gradient: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --border: #f8d5b8;
+      --timer-bg: #fff7ed;
+      --timer-text: #c2410c;
+      --shadow: 0 20px 45px -15px rgba(194, 65, 12, 0.16);
+    }
+
+    [data-theme="yoru"] {
+      --bg: #0b1120;
+      --bg-glow-1: rgba(99, 102, 241, 0.2);
+      --bg-glow-2: rgba(30, 41, 59, 0.5);
+      --pattern-color: rgba(148, 163, 184, 0.08);
+      --card: rgba(30, 41, 59, 0.88);
+      --card-solid: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-gradient: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.3);
+      --border: #334155;
+      --timer-bg: rgba(129, 140, 248, 0.16);
+      --timer-text: #c7d2fe;
+      --shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-glow-1), transparent 38%),
+        radial-gradient(circle at 88% 85%, var(--bg-glow-2), transparent 42%),
+        radial-gradient(var(--pattern-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .jp-font {
+      font-family: "Noto Serif JP", serif;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .hanko-seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* TIMER PILL */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--timer-bg);
+      color: var(--timer-text);
+      border: 1px solid var(--accent-border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s ease;
+    }
+
+    .timer-pill.warning {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+      animation: pulseWarn 1.2s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* DROPDOWN THEME SELECTOR */
+    .theme-dropdown {
+      position: relative;
+    }
+
+    .dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 158px;
+      background: var(--card-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dropdown-trigger:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .dropdown-arrow {
+      font-size: 11px;
+      opacity: 0.75;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 215px;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 90;
+    }
+
+    .theme-dropdown.open .dropdown-menu {
+      display: flex;
+      animation: dropFade 0.16s ease-out;
+    }
+
+    @keyframes dropFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .dropdown-item.active {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .dropdown-item[data-theme="yoru"] {
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    .dropdown-item[data-theme="yoru"] span {
+      color: #f9fafb;
+    }
+
+    .dropdown-item[data-theme="yoru"]:hover,
+    .dropdown-item[data-theme="yoru"].active {
+      background: #1f2937;
+      color: #ffffff;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.28s ease-out;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--primary-gradient);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4.2vw, 2.45rem);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    /* HERO STATS BAR */
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .meta-chip {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* FEATURE GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .feature-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .feature-box span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* HOW IT WORKS */
+    .how-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .how-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .how-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-gradient);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .btn {
+        width: auto;
+      }
+    }
+
+    .btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background: var(--card-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* QUIZ PROGRESS & OPTIONS */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-gradient);
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: var(--card-solid);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.12);
+    }
+
+    .option-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* FORM INPUTS */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .error-msg {
+      display: none;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* RESULT CARD */
+    .result-hero {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .score-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .score-card strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .score-card span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tips-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .tips-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .tips-list li {
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .timeout-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="hanko-seal jp-font">学</div>
+        <div>
+          <div class="brand-title">BelajarPas <span class="jp-font" style="color:var(--primary);font-size:0.9rem;">学びパス</span></div>
+          <div class="brand-sub">Kuis Gaya Belajar • SMA & Mahasiswa</div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div id="timerPill" class="timer-pill" title="Waktu pengerjaan kuis 15 menit">
+          <span>⏱️</span>
+          <span id="timerDisplay">15:00</span>
+        </div>
+
+        <div id="themeDropdown" class="theme-dropdown">
+          <button id="dropdownTrigger" class="dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span id="activeThemeLabel">🌸 Tema: Sakura</span>
+            <span class="dropdown-arrow">▼</span>
+          </button>
+          <div id="dropdownMenu" class="dropdown-menu" role="listbox">
+            <button class="dropdown-item active" type="button" data-theme="sakura" data-label="🌸 Tema: Sakura">
+              <span><span class="swatch-dot" style="background:#db2777;"></span>Sakura (桜)</span>
+              <span>✓</span>
+            </button>
+            <button class="dropdown-item" type="button" data-theme="matcha" data-label="🍵 Tema: Matcha">
+              <span><span class="swatch-dot" style="background:#2f6f4e;"></span>Matcha (抹茶)</span>
+              <span></span>
+            </button>
+            <button class="dropdown-item" type="button" data-theme="aiiro" data-label="🗻 Tema: Aiiro">
+              <span><span class="swatch-dot" style="background:#1d4ed8;"></span>Aiiro (藍色)</span>
+              <span></span>
+            </button>
+            <button class="dropdown-item" type="button" data-theme="momiji" data-label="🍁 Tema: Momiji">
+              <span><span class="swatch-dot" style="background:#c2410c;"></span>Momiji (紅葉)</span>
+              <span></span>
+            </button>
+            <button class="dropdown-item" type="button" data-theme="yoru" data-label="🌙 Tema: Yoru">
+              <span><span class="swatch-dot" style="background:#6366f1;"></span>Yoru (夜)</span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LANDING SECTION -->
+    <section id="landingSection" class="card">
+      <span class="pill-badge jp-font">学びパス • Pemetaan Gaya Belajar</span>
+      <h1>Kenali Cara Belajar Paling Efektif untuk Ujian & Tugas Kuliahmu</h1>
+      <p>
+        Sering merasa sudah belajar lama tapi materi mudah lupa? BelajarPas membantu siswa SMA dan mahasiswa menemukan gaya belajar dominan (Visual, Auditori, atau Kinestetik) lengkap dengan strategi praktisnya.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-chip">📝 8 Pertanyaan Ringkas</div>
+        <div class="meta-chip">⏱️ Waktu Pengerjaan 15 Menit</div>
+        <div class="meta-chip">🎯 Hasil + Tips Belajar Langsung</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="feature-box">
+          <div class="feature-icon">🎯</div>
+          <strong>Masalah Teratasi</strong>
+          <span>Mengurangi belajar coba-coba yang melelahkan saat mengejar target ujian maupun tugas kuliah.</span>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">✨</div>
+          <strong>Manfaat Langsung</strong>
+          <span>Mengetahui gaya belajar dominan beserta skor perbandingan dan tips belajar harian yang aplikatif.</span>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📱</div>
+          <strong>Nyaman di Semua Layar</strong>
+          <span>Antarmuka bersih bernuansa Jepang dengan pilihan tema yang nyaman di HP maupun laptop.</span>
+        </div>
+      </div>
+
+      <h2>Cara Kerja</h2>
+      <ul class="how-list">
+        <li class="how-item"><span class="how-num">1</span>Jawab 8 pertanyaan seputar kebiasaanmu menangkap informasi baru dalam batas waktu 15 menit.</li>
+        <li class="how-item"><span class="how-num">2</span>Isi nama dan email (simulasi) untuk membuka laporan hasil gaya belajarmu.</li>
+        <li class="how-item"><span class="how-num">3</span>Lihat tipe gaya belajar dominan beserta tips singkat yang siap langsung dipraktikkan.</li>
+      </ul>
+
+      <button id="startQuizBtn" class="btn" type="button">Mulai Kuis Sekarang (15 Menit) →</button>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quizSection" class="card hidden">
+      <div class="progress-header">
+        <span id="questionCounter">Pertanyaan 1 dari 8</span>
+        <span id="progressPercent">13%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <h2 id="questionText"></h2>
+      <div id="optionsContainer" class="option-list"></div>
+      <div id="quizError" class="error-msg">Silakan pilih salah satu jawaban sebelum melanjutkan.</div>
+
+      <div class="actions-row">
+        <button id="prevBtn" class="btn btn-secondary" type="button">← Sebelumnya</button>
+        <button id="nextBtn" class="btn" type="button">Lanjut →</button>
+      </div>
+    </section>
+
+    <!-- LEAD GATE -->
+    <section id="leadSection" class="card hidden">
+      <div id="timeoutNotice" class="timeout-banner hidden">
+        ⏱️ Waktu pengerjaan 15 menit telah habis. Silakan isi nama dan email di bawah untuk melihat hasil dari jawaban yang sudah masuk.
+      </div>
+      <span class="pill-badge jp-font">開示 • Langkah Terakhir</span>
+      <h2>Masukkan Nama & Email untuk Melihat Hasilmu</h2>
+      <p>
+        Lengkapi formulir singkat di bawah ini (cukup data dummy/simulasi) untuk membuka analisis gaya belajarmu.
+      </p>
+
+      <form id="leadForm" novalidate>
+        <div class="form-group">
+          <label class="field-label" for="userName">Nama Lengkap</label>
+          <input id="userName" type="text" placeholder="Contoh: Raka Pratama" required />
+          <div id="nameError" class="error-msg">Nama wajib diisi terlebih dahulu.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="userEmail">Email</label>
+          <input id="userEmail" type="email" placeholder="Contoh: raka@contoh.id" required />
+          <div id="emailError" class="error-msg">Masukkan format email yang valid.</div>
+        </div>
+
+        <button class="btn" type="submit">Buka Hasil Gaya Belajar ✨</button>
+      </form>
+    </section>
+
+    <!-- RESULT SECTION -->
+    <section id="resultSection" class="card hidden">
+      <div class="result-hero">
+        <span class="pill-badge jp-font" id="resultBadge">Hasil Kuis</span>
+        <h2 id="resultTitle" style="font-size:1.5rem;"></h2>
+        <p id="resultSummary" style="margin-bottom:0;"></p>
+      </div>
+
+      <div class="score-grid" id="scoreBreakdown"></div>
+
+      <div class="tips-box">
+        <h2 style="font-size:1.1rem;">💡 Tips Belajar Singkat untuk Kamu</h2>
+        <ul id="resultTips" class="tips-list"></ul>
+      </div>
+
+      <div class="actions-row">
+        <button id="retakeBtn" class="btn btn-secondary" type="button">Ulangi Kuis (Reset 15 Menit)</button>
+        <button id="backHomeBtn" class="btn" type="button">Kembali ke Beranda</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* THEME DROPDOWN LOGIC */
+    const themeDropdown = document.getElementById("themeDropdown");
+    const dropdownTrigger = document.getElementById("dropdownTrigger");
+    const activeThemeLabel = document.getElementById("activeThemeLabel");
+    const dropdownItems = document.querySelectorAll(".dropdown-item");
+
+    function applyTheme(themeKey) {
+      document.documentElement.setAttribute("data-theme", themeKey);
+      localStorage.setItem("belajarpas_theme_v2", themeKey);
+      dropdownItems.forEach((item) => {
+        const isSelected = item.dataset.theme === themeKey;
+        item.classList.toggle("active", isSelected);
+        item.lastElementChild.textContent = isSelected ? "✓" : "";
+        if (isSelected) {
+          activeThemeLabel.textContent = item.dataset.label;
+        }
+      });
+    }
+
+    const savedTheme = localStorage.getItem("belajarpas_theme_v2") || "sakura";
+    applyTheme(savedTheme);
+
+    dropdownTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !themeDropdown.classList.contains("open");
+      themeDropdown.classList.toggle("open", willOpen);
+      dropdownTrigger.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    dropdownItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        applyTheme(item.dataset.theme);
+        themeDropdown.classList.remove("open");
+        dropdownTrigger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!themeDropdown.contains(e.target)) {
+        themeDropdown.classList.remove("open");
+        dropdownTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    /* 15-MINUTE TIMER LOGIC */
+    const TOTAL_SECONDS = 15 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+
+    const timerPill = document.getElementById("timerPill");
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      if (remainingSeconds <= 120 && remainingSeconds > 0) {
+        timerPill.classList.add("warning");
+      } else {
+        timerPill.classList.remove("warning");
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          document.getElementById("timeoutNotice").classList.remove("hidden");
+          showSection(leadSection);
+        }
+      }, 1000);
+    }
+
+    function resetTimerDisplay() {
+      stopTimer();
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerUI();
+    }
+
+    /* QUIZ DATA */
+    const questions = [
+      {
+        q: "1. Saat mempelajari topik baru di kelas atau kuliah, kamu paling cepat paham lewat apa?",
+        options: [
+          { text: "Diagram, mind map, bagan, atau catatan berwarna", style: "visual" },
+          { text: "Penjelasan lisan guru/dosen atau diskusi langsung", style: "auditori" },
+          { text: "Mencoba langsung contoh kasus atau praktik", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "2. Ketika harus mengingat rumus, alur proses, atau poin penting, apa yang biasa kamu lakukan?",
+        options: [
+          { text: "Membayangkan posisi catatannya atau membuat tabel ringkas", style: "visual" },
+          { text: "Mengucapkan ulang dengan suara pelan atau menjelaskan ke teman", style: "auditori" },
+          { text: "Menulis ulang sambil bergerak atau mengerjakan latihan soal", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "3. Jika mendapat tugas kelompok yang cukup kompleks, peran mana yang paling pas buatmu?",
+        options: [
+          { text: "Menyusun slide, struktur visual, atau peta konsep tugas", style: "visual" },
+          { text: "Memimpin diskusi, tanya-jawab, atau mempresentasikan hasil", style: "auditori" },
+          { text: "Mengerjakan prototipe/draf langsung dan menguji hasilnya", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "4. Saat menonton video pembelajaran, kebiasaanmu biasanya seperti apa?",
+        options: [
+          { text: "Memperhatikan ilustrasi, teks di layar, dan tampilan visualnya", style: "visual" },
+          { text: "Fokus mendengarkan intonasi dan penjelasan naratornya", style: "auditori" },
+          { text: "Cepat bosan kalau hanya menonton dan ingin langsung praktik", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "5. Bagaimana cara kamu paling mudah menghafal kosakata atau istilah baru?",
+        options: [
+          { text: "Melihat kartu kata/flashcard dengan warna atau gambar pembeda", style: "visual" },
+          { text: "Mendengarkan pelafalannya berulang kali", style: "auditori" },
+          { text: "Memakainya langsung dalam kalimat atau latihan menulis berulang", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "6. Ketika bingung mengerjakan soal, langkah pertamamu biasanya...",
+        options: [
+          { text: "Menggambar ulang informasi soal agar terlihat polanya", style: "visual" },
+          { text: "Membaca soal pelan-pelan atau menanyakan maksudnya ke teman", style: "auditori" },
+          { text: "Mencoba mensimulasikan atau menguji langkah penyelesaiannya", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "7. Suasana belajar seperti apa yang paling membantu kamu fokus?",
+        options: [
+          { text: "Meja rapi dengan visual yang jelas dan minim gangguan pandangan", style: "visual" },
+          { text: "Lingkungan yang mendukung diskusi atau audio pendukung", style: "auditori" },
+          { text: "Sesi belajar singkat dengan jeda gerak agar tidak kaku", style: "kinestetik" }
+        ]
+      },
+      {
+        q: "8. Menjelang ujian atau presentasi, persiapan apa yang paling menenangkanmu?",
+        options: [
+          { text: "Membaca ringkasan poin visual dan checklist yang tertata", style: "visual" },
+          { text: "Latihan ngomong/menjelaskan materi atau saling tanya dengan teman", style: "auditori" },
+          { text: "Simulasi mengerjakan soal latihan atau gladi bersih langsung", style: "kinestetik" }
+        ]
+      }
+    ];
+
+    const profiles = {
+      visual: {
+        jp: "視覚タイプ • Gaya Belajar Visual",
+        name: "Tipe Visual",
+        summary: "Kamu paling cepat menangkap dan mengingat informasi ketika disajikan dalam bentuk bagan, warna, ilustrasi, dan struktur yang tertata rapi.",
+        tips: [
+          "Ubah catatan panjang menjadi mind map, tabel perbandingan, atau diagram alur.",
+          "Gunakan penanda warna (highlighter) secara konsisten untuk membedakan konsep inti dan contoh.",
+          "Manfaatkan ringkasan visual atau kartu konsep saat mengulang materi sebelum ujian."
+        ]
+      },
+      auditori: {
+        jp: "聴覚タイプ • Gaya Belajar Auditori",
+        name: "Tipe Auditori",
+        summary: "Kamu paling mudah memahami materi lewat pendengaran, diskusi dua arah, serta penjelasan lisan yang runtut.",
+        tips: [
+          "Jelaskan kembali materi yang baru dipelajari dengan kata-katamu sendiri seolah sedang mengajar.",
+          "Ikut kelompok belajar atau sesi tanya-jawab singkat untuk menguji pemahaman.",
+          "Gunakan rekaman suara, podcast edukasi, atau baca poin penting dengan suara pelan."
+        ]
+      },
+      kinestetik: {
+        jp: "体感タイプ • Gaya Belajar Kinestetik",
+        name: "Tipe Kinestetik",
+        summary: "Kamu paling cepat menguasai materi lewat praktik langsung, simulasi nyata, dan pengalaman mencoba sendiri.",
+        tips: [
+          "Segera kerjakan latihan soal, studi kasus, atau proyek mini setelah membaca teori singkat.",
+          "Gunakan pola belajar fokus 25–30 menit diikuti jeda gerak ringan agar konsentrasi tetap terjaga.",
+          "Buat ringkasan dengan menulis ulang langkah penting atau mensimulasikan alurnya."
+        ]
+      }
+    };
+
+    let currentIndex = 0;
+    const answers = new Array(questions.length).fill(null);
+
+    const landingSection = document.getElementById("landingSection");
+    const quizSection = document.getElementById("quizSection");
+    const leadSection = document.getElementById("leadSection");
+    const resultSection = document.getElementById("resultSection");
+
+    const startQuizBtn = document.getElementById("startQuizBtn");
+    const questionCounter = document.getElementById("questionCounter");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const quizError = document.getElementById("quizError");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const leadForm = document.getElementById("leadForm");
+    const userNameInput = document.getElementById("userName");
+    const userEmailInput = document.getElementById("userEmail");
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+
+    const resultBadge = document.getElementById("resultBadge");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultSummary = document.getElementById("resultSummary");
+    const scoreBreakdown = document.getElementById("scoreBreakdown");
+    const resultTips = document.getElementById("resultTips");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+
+    function showSection(target) {
+      [landingSection, quizSection, leadSection, resultSection].forEach((sec) => {
+        sec.classList.add("hidden");
+      });
+      target.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIndex];
+      const pct = Math.round(((currentIndex + 1) / questions.length) * 100);
+
+      questionCounter.textContent = `Pertanyaan ${currentIndex + 1} dari ${questions.length}`;
+      progressPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      questionText.textContent = item.q;
+      quizError.style.display = "none";
+
+      optionsContainer.innerHTML = "";
+      item.options.forEach((opt) => {
+        const label = document.createElement("label");
+        label.className = "option-card" + (answers[currentIndex] === opt.style ? " selected" : "");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "quizOption";
+        radio.value = opt.style;
+        radio.checked = answers[currentIndex] === opt.style;
+        radio.addEventListener("change", () => {
+          answers[currentIndex] = opt.style;
+          quizError.style.display = "none";
+          document.querySelectorAll(".option-card").forEach((c) => c.classList.remove("selected"));
+          label.classList.add("selected");
+        });
+
+        const span = document.createElement("span");
+        span.className = "option-text";
+        span.textContent = opt.text;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsContainer.appendChild(label);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Lanjut ke Form Hasil →" : "Lanjut →";
+    }
+
+    function calculateScores() {
+      const score = { visual: 0, auditori: 0, kinestetik: 0 };
+      answers.forEach((st) => {
+        if (st && score[st] !== undefined) score[st] += 1;
+      });
+      let best = "visual";
+      if (score.auditori > score[best]) best = "auditori";
+      if (score.kinestetik > score[best]) best = "kinestetik";
+      return { score, best };
+    }
+
+    startQuizBtn.addEventListener("click", () => {
+      answers.fill(null);
+      currentIndex = 0;
+      document.getElementById("timeoutNotice").classList.add("hidden");
+      renderQuestion();
+      showSection(quizSection);
+      startTimer();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (!answers[currentIndex]) {
+        quizError.style.display = "block";
+        return;
+      }
+      if (currentIndex < questions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        stopTimer();
+        showSection(leadSection);
+      }
+    });
+
+    leadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = userNameInput.value.trim();
+      const emailVal = userEmailInput.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+      nameError.style.display = nameVal ? "none" : "block";
+      emailError.style.display = emailOk ? "none" : "block";
+
+      if (!nameVal || !emailOk) return;
+
+      const { score, best } = calculateScores();
+      const profile = profiles[best];
+
+      resultBadge.textContent = profile.jp;
+      resultTitle.textContent = `${nameVal} — ${profile.name}`;
+      resultSummary.textContent = profile.summary;
+
+      scoreBreakdown.innerHTML = `
+        <div class="score-card"><strong>${score.visual}/8</strong><span>Visual</span></div>
+        <div class="score-card"><strong>${score.auditori}/8</strong><span>Auditori</span></div>
+        <div class="score-card"><strong>${score.kinestetik}/8</strong><span>Kinestetik</span></div>
+      `;
+
+      resultTips.innerHTML = "";
+      profile.tips.forEach((tip) => {
+        const li = document.createElement("li");
+        li.textContent = tip;
+        resultTips.appendChild(li);
+      });
+
+      showSection(resultSection);
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      answers.fill(null);
+      currentIndex = 0;
+      document.getElementById("timeoutNotice").classList.add("hidden");
+      renderQuestion();
+      showSection(quizSection);
+      startTimer();
+    });
+
+    backHomeBtn.addEventListener("click", () => {
+      answers.fill(null);
+      leadForm.reset();
+      resetTimerDisplay();
+      showSection(landingSection);
+    });
+  </script>
+</body>
+</html>
